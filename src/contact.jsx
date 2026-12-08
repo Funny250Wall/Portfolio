@@ -9,8 +9,8 @@ contactNumber: '',
 email: '',
 message: ''
 });
-
-
+const [error, setError] = useState('');
+const [success, setSuccess] = useState('');
 const navigate = useNavigate();
 
 const handleChange = (event) => {
@@ -20,17 +20,53 @@ const handleChange = (event) => {
         ...formData,
         [name]: value
     });
+
 };
 
-const handleSubmit = (event) => {
+const handleSubmit = async (event) => {
     event.preventDefault();
 
-    console.log(formData);
+    try {
+        const response = await fetch(
+            'http://localhost:3000/api/contacts',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    firstname: formData.firstName,
+                    lastname: formData.lastName,
+                    contactNumber: formData.contactNumber,
+                    email: formData.email,
+                    message: formData.message
+                })
+            }
+        );
 
-    navigate('/');
-    //This will send the user back to the home page when they click submit yknow
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Could not send message');
+        }
+
+        setSuccess('Your message was sent successfully!');
+        setError('');
+
+        setFormData({
+            firstName: '',
+            lastName: '',
+            contactNumber: '',
+            email: '',
+            message: ''
+        });
+
+    } catch (err) {
+        setError(err.message);
+        setSuccess('');
+    }
 };
-
+//This will send the user back to the home page when they click submit yknow
 return (
     //mY OWN info goes at the start
     <div>
@@ -107,6 +143,8 @@ return (
                 </div>
 
                 <button type="submit">Send Message</button>
+                {error && <p>{error}</p>}
+                {success && <p>{success}</p>}
             </form>
         </section>
     </div>

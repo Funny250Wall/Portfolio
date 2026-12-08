@@ -7,6 +7,8 @@ import Education from './src/education'
 import Project from './src/project'
 import Layout from './components/Layout'
 import Services from './src/services'
+import Signin from './src/signin'
+import Signup from './src/signup'
 const MainRouter = () => {
     return (<div>
     <Layout/>
@@ -17,6 +19,8 @@ const MainRouter = () => {
     <Route exact path="/project" element={<Project />} />
     <Route exact path="/contact" element={<Contact />} />
     <Route exact path="/services" element={<Services />} />
+    <Route exact path="/signin" element={<Signin />} />
+    <Route path="/signup" element={<Signup />} />
     </Routes>
     </div>
     //Routes ^ these will redirect to each part of the page
