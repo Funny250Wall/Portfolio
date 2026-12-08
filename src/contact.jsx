@@ -28,7 +28,7 @@ const handleSubmit = async (event) => {
 
     try {
         const response = await fetch(
-            'http://localhost:3000/api/contacts',
+            'http://https://myportfolio-lkns.onrender.com/api/contacts',
             {
                 method: 'POST',
                 headers: {

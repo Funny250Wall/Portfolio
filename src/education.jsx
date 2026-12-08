@@ -32,7 +32,7 @@ export default function Education() {
         const fetchEducations = async () => {
             try {
                 const response = await fetch(
-                    'http://localhost:3000/api/qualifications'
+                    'http://https://myportfolio-lkns.onrender.com/api/qualifications'
                 );
 
                 if (!response.ok) {
@@ -65,8 +65,8 @@ export default function Education() {
         try {
             const response = await fetch(
     editingId
-        ? `http://localhost:3000/api/qualifications/${editingId}`
-        : 'http://localhost:3000/api/qualifications',
+        ? `http://https://myportfolio-lkns.onrender.com/api/qualifications/${editingId}`
+        : 'http://https://myportfolio-lkns.onrender.com/api/qualifications',
     {
         method: editingId ? 'PUT' : 'POST',
                     headers: {
@@ -132,7 +132,7 @@ const handleDelete = async (id) => {
 
     try {
         const response = await fetch(
-            `http://localhost:3000/api/qualifications/${id}`,
+            `http://https://myportfolio-lkns.onrender.com/api/qualifications/${id}`,
             {
                 method: 'DELETE',
                 headers: {
