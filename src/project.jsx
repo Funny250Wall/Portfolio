@@ -33,7 +33,7 @@ export default function Project() {
     useEffect(() => {
         const fetchProjects = async () => {
             try {
-                const response = await fetch('http://localhost:3000/api/projects');
+                const response = await fetch('http://https://myportfolio-lkns.onrender.com/api/projects');
 
                 if (!response.ok) {
                     throw new Error('Unable to load projects');
@@ -67,8 +67,8 @@ export default function Project() {
             try {
                 const response = await fetch(
         editingId
-            ? `http://localhost:3000/api/projects/${editingId}`
-            : 'http://localhost:3000/api/projects',
+            ? `http://https://myportfolio-lkns.onrender.com/api/projects/${editingId}`
+            : 'http://https://myportfolio-lkns.onrender.com/api/projects',
         {
             method: editingId ? 'PUT' : 'POST',
             headers: {
@@ -119,7 +119,7 @@ export default function Project() {
     }
 
     try {
-        const response = await fetch(`http://localhost:3000/api/projects/${id}`, {
+        const response = await fetch(`http://https://myportfolio-lkns.onrender.com/api/projects/${id}`, {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${token}`
